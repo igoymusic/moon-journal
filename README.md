@@ -7,7 +7,9 @@ A personal desktop trading journal for Windows. Your trades stay on your own com
 Get the newest **Moon Journal Setup .exe** file from [Releases](../../releases/latest) and run it.
 Windows may say the app is from an unknown publisher, because it isn't code-signed. Click **More info**, then **Run anyway**.
 
-The app checks this page when it opens and tells you when a new version is out.
+The app checks this page when it opens and pops up a window when a new version is out.
+
+New to Moon Journal? Read the step by step [User Guide](USER_GUIDE.txt). It's also in the app under **Settings → About → User Guide**.
 
 ## What it does
 
