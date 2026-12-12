@@ -61,29 +61,46 @@ Under Connections → Brokers there is also a Schwab trades section. It gives th
 every Schwab fill without a CSV, but it needs your own free app on developer.schwab.com (App Key,
 Secret and Callback URL) and a fresh sign-in every 7 days.
 
-3. Turn on charts with a free Alpaca key
+3. Turn on charts with a market data key
 ========================================
 
-Charts use free stock market data from Alpaca. Alpaca is the only market data provider Moon Journal
-works with right now, and it's free. Without a key, the journal still works, but trades show without
-a chart.
+Charts need stock market data. In Settings → Connections → Market data, pick a provider from the
+Provider menu. Without a key, the journal still works, but trades show without a chart.
+
+  Provider               Cost                 Fills marked at
+  --------------------   ------------------   ---------------
+  Alpaca (recommended)   Free                 The exact second
+  Massive (Polygon.io)   Free plan, or paid   The minute on the free plan; the exact second on paid plans with trades
+  Twelve Data            Free plan, or paid   The minute
+
+The free Massive and Twelve Data plans only allow a few requests a minute, so a new chart can take a
+while to load the first time. Option prices at your stop and target lines use the option's own
+candles when your plan has them (Alpaca, or Massive with options data); otherwise they're estimated.
+
+Setting up Alpaca (free, about two minutes):
 
   1. Make a free account at alpaca.markets (https://app.alpaca.markets/signup). You don't need to
      fund it.
   2. On your Alpaca home page, find API Keys on the right and click Generate New Keys.
-  3. In Moon Journal, open Settings → Connections → Market data.
+  3. In Moon Journal, open Settings → Connections → Market data and leave Provider on Alpaca.
   4. Copy the Key into API Key ID and the Secret into Secret Key, then click Connect. Alpaca only
      shows the Secret once, so copy it before closing that page.
-  5. You'll see ● Connected. Click any trade and its chart loads.
+  5. You'll see ● Connected to Alpaca. Click any trade and its chart loads.
+
+Massive or Twelve Data: pick it in Provider, copy the API key from your dashboard on their site,
+paste it in API Key and click Connect. To switch providers later, click Remove keys and connect the
+new one.
 
 Good to know:
 
-  - Each fill's marker sits at the underlying's real price at the exact second you filled.
+  - With Alpaca, each fill's marker sits at the underlying's real price at the exact second you
+    filled. With a minute-only plan, the chart says the fills are marked at the minute's price.
   - The free plan can't see the most recent 15 minutes, so a trade you just closed may need a moment
     before its chart is complete.
   - Sometimes prices come from one exchange (IEX) only. The chart says so, and prices can differ by
     a cent or two.
-  - SPX and SPXW trades are charted on an estimate made from SPY, because Alpaca has no index data.
+  - SPX and SPXW trades are charted on an estimate made from SPY, because these providers' stock
+    data has no index prices.
   - Each chart downloads once and is then saved on your computer.
 
 4. Home, the calendar and day pages
@@ -330,7 +347,7 @@ down the left.
   Tab           Sections                                What's there
   -----------   -------------------------------------   ------------
   About         About                                   Version, User Guide, Check for updates, contact for help
-  Connections   Brokers, Market data                    Connect a broker, optional Schwab, Alpaca keys
+  Connections   Brokers, Market data                    Connect a broker, optional Schwab, market data provider and key
   Journal       Goals, Setups, Tags                     Your goals, setups with rules, Did well and Mistakes tags
   Display       Theme, Numbers and calendar, Charts     Looks and colors
   Data          Trades by account, Time zone, Backups   Remove trades, time zone of your exports, backups
@@ -366,7 +383,7 @@ Your journal lives only on your computer, so back it up. Open Settings → Data 
   - Turn on daily backup… asks for a folder. Pick one inside OneDrive, Google Drive or Dropbox and a
     backup is saved there each day you open the app. The last 14 are kept.
   - Keys and broker sign-ins are not in the backup, because Windows locks them to the computer. On a
-    new computer, enter your Alpaca key and connect your broker again.
+    new computer, enter your market data key and connect your broker again.
 
 Move to a new computer or restore
 ---------------------------------
@@ -393,8 +410,8 @@ To check by hand, open Settings → About and click Check for updates.
   What you see                                       What to do
   ------------------------------------------------   ----------
   Windows says "unknown publisher" when installing   Click More info, then Run anyway. The app isn't code-signed.
-  No charts, only trades                             Add your Alpaca key in Settings → Connections → Market data.
-  A trade you just closed has no candles yet         Alpaca's free plan is 15 minutes behind. Open it again a bit later.
+  No charts, only trades                             Add a market data key in Settings → Connections → Market data.
+  A trade you just closed has no candles yet         Free market data is 15 minutes behind. Open it again a bit later.
   Schwab trades show "time not reported"             Import a thinkorswim CSV for those dates; the app fills in exact times.
   "Your Schwab sign-in has run out"                  Only if you use the Schwab direct connection. Open Settings and click Sign in again (Schwab makes it last 7 days).
   /ES or /MES view says No data                      Real futures candles need the Schwab connection. Switch back to the SPY view.
