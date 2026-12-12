@@ -1,0 +1,427 @@
+﻿MOON JOURNAL SETUP AND USER GUIDE
+=================================
+
+Version 1.0.3. Open this guide any time from Settings → About → User Guide.
+
+Moon Journal is a trading journal for Windows that stores all data locally on your computer. This
+guide takes you from download to your first journaled trade in about 15 minutes, then walks through
+every part of the app.
+
+1. Install Moon Journal
+=======================
+
+  1. Open the Moon Journal releases page
+     (https://github.com/igoymusic/moon-journal/releases/latest).
+  2. Under Assets, download Moon Journal Setup .exe.
+  3. Run the file. Windows may show a blue box saying the app is from an unknown publisher. That's
+     because the app isn't code-signed, not because something is wrong. Click More info, then Run
+     anyway.
+  4. Moon Journal opens on its own when the install finishes. Next time, open it from the Start menu
+     or the desktop icon.
+
+Your journal is saved in %APPDATA%\Moon Journal on your computer. Keys you type into Settings are
+stored encrypted on your computer only.
+
+2. Bring in your trades
+=======================
+
+The first time you open the app, it shows a Welcome to Moon Journal page with two steps: bring in
+your trades, then turn on charts. There are two ways to get trades in, and you can use both.
+
+Option A: connect your broker (easiest)
+---------------------------------------
+
+  1. Click Open Settings on the welcome page, or Settings at the top right.
+  2. Go to Connections → Brokers and click Connect a broker.
+  3. A sign-in window opens. Pick your broker (Schwab, Webull, Robinhood, E*Trade, Fidelity and
+     others) and sign in the way you normally do.
+  4. When the window closes, your option trades come in. Click Add another broker to connect more.
+
+The connection is read-only. Moon Journal can see your trades but can never place, change or cancel
+an order.
+
+After that, the app syncs on its own the first time you open it each day. Click ↻ Refresh at the top
+to pull new trades any time. If you have more than one account, a menu next to the logo lets you
+pick which accounts to show.
+
+One catch: Schwab doesn't share the exact second of each fill this way, only the date. Import a
+thinkorswim CSV (Option B) once in a while and the app fills in the exact times on the trades it
+already has.
+
+Option B: import a CSV file
+---------------------------
+
+Click Import trades at the top right and pick the file. Importing the same file twice is fine,
+duplicates are skipped.
+
+Optional: Schwab direct connection
+----------------------------------
+
+Under Connections → Brokers there is also a Schwab trades section. It gives the exact second of
+every Schwab fill without a CSV, but it needs your own free app on developer.schwab.com (App Key,
+Secret and Callback URL) and a fresh sign-in every 7 days.
+
+3. Turn on charts with a market data key
+========================================
+
+Charts need stock market data. In Settings → Connections → Market data, pick a provider from the
+Provider menu. Without a key, the journal still works, but trades show without a chart.
+
+  Provider               Cost                 Fills marked at
+  --------------------   ------------------   ---------------
+  Alpaca (recommended)   Free                 The exact second
+  Massive (Polygon.io)   Free plan, or paid   The minute on the free plan; the exact second on paid plans with trades
+  Twelve Data            Free plan, or paid   The minute
+
+The free Massive and Twelve Data plans only allow a few requests a minute, so a new chart can take a
+while to load the first time. Option prices at your stop and target lines use the option's own
+candles when your plan has them (Alpaca, or Massive with options data); otherwise they're estimated.
+
+Setting up Alpaca (free, about two minutes):
+
+  1. Make a free account at alpaca.markets (https://app.alpaca.markets/signup). You don't need to
+     fund it.
+  2. On your Alpaca home page, find API Keys on the right and click Generate New Keys.
+  3. In Moon Journal, open Settings → Connections → Market data and leave Provider on Alpaca.
+  4. Copy the Key into API Key ID and the Secret into Secret Key, then click Connect. Alpaca only
+     shows the Secret once, so copy it before closing that page.
+  5. You'll see ● Connected to Alpaca. Click any trade and its chart loads.
+
+Massive or Twelve Data: pick it in Provider, copy the API key from your dashboard on their site,
+paste it in API Key and click Connect. To switch providers later, click Remove keys and connect the
+new one.
+
+Note: Massive and Twelve Data support is new and hasn't been tried with real keys yet. If charts
+don't load with one of them, switch to Alpaca and let me know through the contact in Settings →
+About.
+
+Good to know:
+
+  - With Alpaca, each fill's marker sits at the underlying's real price at the exact second you
+    filled. With a minute-only plan, the chart says the fills are marked at the minute's price.
+  - The free plan can't see the most recent 15 minutes, so a trade you just closed may need a moment
+    before its chart is complete.
+  - Sometimes prices come from one exchange (IEX) only. The chart says so, and prices can differ by
+    a cent or two.
+  - SPX and SPXW trades are charted on an estimate made from SPY, because these providers' stock
+    data has no index prices.
+  - Each chart downloads once and is then saved on your computer.
+
+4. Home, the calendar and day pages
+===================================
+
+Home is your dashboard. Across the top of the window are the tabs Home, All trades and Reports, then
+the year and any month or day you've opened.
+
+  - Calendar (middle): each day shows its P&L, number of trades and win rate, green for up days and
+    red for down days. The Week column totals each week. Use ‹ and › to change months. A ✓ means you
+    hit your daily target; a warning means you broke one of your limits (see Goals).
+  - P&L chart (above the calendar): your running total. Pick MTD, 3M, YTD, 1Y or All for the time
+    range.
+  - Side stats: win rate, profit factor, average win vs loss, largest win and loss, hold times,
+    green vs red days, streaks and a trading score. They start on Calendar month (the month on
+    screen); click All time to see everything.
+  - Goals card: progress on your goals for the month.
+
+Opening a day: click a day on the calendar. It opens as its own tab with:
+
+  - A day note at the top for your plan, mood or lessons.
+  - A day chart showing all of that day's trades on one chart. Click its header to hide or show it.
+  - The day's trades in a list. Click a trade to open its chart and journal right there.
+
+The year tab (for example 2026) lists every month with its P&L. Click a month to open it as a tab.
+
+Tabs: month and day tabs close when you open another one, unless you pin them. Click the pin on a
+tab to keep it, and ✕ to close it. Each tab shows its P&L. The numbers across the top of the window
+always match the tab you're on.
+
+5. All trades
+=============
+
+All trades lists every trade, grouped by day. A trade is everything from opening a position until
+you're flat again, so scaling in and out stays one trade. The filter bar at the top works here too
+(see Reports and filters).
+
+  - Open a trade: click its row. The chart and journal open above the list. Click the row again or ✕
+    to close it.
+  - Fold a day: click a day's header row to hide or show its trades.
+  - Sort: click any column header. Click again to flip the order.
+  - Move a column: drag its header left or right.
+  - Resize a column: drag the right edge of its header. Double-click the edge to reset it.
+  - Show or hide columns: click Columns and tick the ones you want. Choices include Contract,
+    Strike, Expiration, Side, Max qty, Fills, Avg entry and exit, Gross and Net P&L, Return %,
+    Setup, Did well, Mistakes, Rating, Planned R:R, Rules and Notes. Reset to default brings back
+    the original layout.
+  - Include: untick this box to leave a trade out of every total, for example a test trade.
+
+Combine and split: sometimes one real trade shows up as two, for example when a closing fill has no
+matching opening fill. Open the trade and, at the bottom of its journal, pick the other trade from
+Combine with another … trade and click Combine. A combined trade has a Split apart button to undo
+it.
+
+Option prices show as quoted ($0.15) or as paid per contract ($15.00). Change this in Settings →
+Display → Charts → Option prices.
+
+6. The trade chart
+==================
+
+Every trade gets a chart of the underlying (SPY, TSLA and so on) with arrows at each entry and exit,
+placed at the exact second and price of the fill. Scroll to zoom and drag to pan, like TradingView.
+
+The header
+----------
+
+The chart header shows the contract, long or short, size, hold time, net P&L and R. Its buttons:
+
+  - Chart | Screenshots: switch between the chart and the trade's pictures.
+  - ↶ ↷: undo and redo drawing changes.
+  - ▶ Replay: watch the trade play out minute by minute (below).
+  - SPY | SPX or SPY | /ES: for SPX options and futures, pick the SPY chart or the real thing.
+    Futures candles come from the optional Schwab connection; without it you'll see No data.
+  - 1m, 5m, 15m: candle size.
+  - ⛶: full screen. Press Esc to leave.
+  - Drag the bottom edge of the chart to make it taller or shorter.
+
+Drawing tools
+-------------
+
+The toolbar on the left of the chart has: Select and move, Price line, Trend line, Arrow marker,
+Brush, Box, Price range, Fib retracement, Long position, Short position, Vertical line and Note.
+Pick a tool, then click or drag on the chart. The ⚙ button sets color, line style, opacity and
+labels.
+
+Drawings belong to the symbol, so a level you draw on one SPY trade shows on other SPY trades that
+day. Right-click a price line and choose Show on later days too to keep it on future days.
+
+Selecting, the right-click menu and shortcuts
+---------------------------------------------
+
+Shortcuts go to the active chart: the one under your mouse, or the one you clicked last. With two
+charts on screen, the active one has a thin blue outline.
+
+  - Click a drawing to select it. Shift- or Ctrl-click to select more than one. Drag one and they
+    all move.
+  - Right-click a drawing for color swatches, Cut, Copy, Duplicate, Show on later days, Edit note
+    and Delete.
+  - Right-click empty chart for Select all drawings, Deselect, Undo, Redo, Add price line here, Add
+    stop here, Add target here, Paste, Reset chart view and Delete all drawings here.
+
+  Shortcut                   What it does
+  ------------------------   ------------
+  Ctrl+A                     Select all drawings on this chart
+  Ctrl+X / Ctrl+C / Ctrl+V   Cut, copy, paste drawings
+  Ctrl+D                     Duplicate
+  Delete                     Delete the selected drawings
+  Ctrl+Z / Ctrl+Y            Undo / redo
+  Esc                        Deselect, or leave full screen
+
+Copied drawings paste onto any chart at the same time and price.
+
+Paste drawings from TradingView
+-------------------------------
+
+  1. In TradingView, select the drawings you want (lines, boxes, arrows, brush, long or short
+     positions) and press Ctrl+C.
+  2. In Moon Journal, hover over the trade's chart and press Ctrl+V, or click the 📋 button.
+
+If something can't be shown yet, the app tells you. Copying a screenshot and pasting it here adds it
+to the trade's Screenshots instead.
+
+Indicators
+----------
+
+Click the indicators button in the toolbar to add a Moving average, Bollinger Bands or VWAP. Each
+one has its own length, type, color, line width and timeframe. For example, a 5-minute 20 EMA can
+show on the 1-minute chart. Tick Wait for timeframe closes if you want it to update only when that
+timeframe's candle closes.
+
+The neighboring buttons set the stop and target line colors (with an automatic position box) and the
+entry and exit marker style.
+
+Replay
+------
+
+Click ▶ Replay to rebuild the chart one candle at a time, starting 15 minutes before your first
+entry. Use ▶ or Space to play and pause, ← → to step one minute, ⏮ to restart, and the speed menu to
+go faster. It shows whether you were in yet and how many contracts you held. Click End replay to
+finish.
+
+7. Journal each trade
+=====================
+
+Under every trade's chart is its journal. Everything saves as you go.
+
+  - Setup: pick the setup you traded, or choose + New setup… to make one. If the setup has rules
+    (its playbook), a checklist appears so you can tick the rules you followed, for example "3 of 4
+    rules followed".
+  - Rating: 1 to 5 stars for how well you traded it, not whether it made money.
+  - Tags: click Tags and pick from Did well (green) and Mistakes (red). You can add a new tag right
+    there. Click × on a tag to remove it.
+  - Notes: why you took it, how you managed it, what you'd do differently.
+  - Day note: each day page has its own note at the top for the whole session.
+
+Risk, reward and R
+------------------
+
+The Risk and reward box next to the chart measures the trade in R (how many times your risk you made
+or lost).
+
+  1. Moon Journal starts the lines at your actual exits: winners as targets, losers as stops.
+  2. Add a stop or a target with the buttons in that box, or right-click the chart and choose Add
+     stop at / Add target at.
+  3. Drag a line on the chart to move it. You can set how many contracts sit at each level.
+
+The box then shows the option risk and reward in dollars, the Option R:R, the Result in R and the
+Planned R:R. On a losing trade, add the target you were aiming for to see what the plan was. Futures
+show risk and reward in dollars and ticks.
+
+Screenshots
+-----------
+
+Open the Screenshots tab in the chart header. Click Paste screenshot (or press Ctrl+V) to add the
+picture on your clipboard, or Add pictures… to pick files. Click a picture to see it large and give
+it a caption; use the arrow keys to flip through them.
+
+Manage your lists
+-----------------
+
+In Settings → Journal you can rename, add and remove Setups (with their rules) and Tags (Did well
+and Mistakes).
+
+8. Reports and filters
+======================
+
+Reports breaks your results down to show what works and what costs you money.
+
+Filters
+-------
+
+The filter bar sits at the top of both All trades and Reports, and the numbers across the top of the
+window follow it. It starts on Month to date.
+
+  - Dates: All time, Today, Week to date, Month to date, Year to date, Last year, or a Custom range.
+  - Symbol, Setup, Did well, Mistake, DTE (days to expiry): pick one or more.
+  - Calls / Puts, Long / Short, Winners / Losers: click to narrow down.
+  - The bar shows how many trades match, for example "42 of 300 trades". Reset filters goes back to
+    month to date.
+
+Report sections
+---------------
+
+  - Pictures: Trading score, When you make money (P&L by weekday and hour), Running P&L and
+    drawdown, How your trades are spread, Daily P&L, and Hold time vs P&L.
+  - Breakdowns: By setup, Following your playbook, Rules broken, By what you did well, By mistake,
+    By days to expiry, By time of day, Calls vs puts, Long vs short, By day of week, By symbol, and
+    By rating.
+
+Each breakdown shows Trades, Win %, Net P&L, Avg, PF (profit factor), Total R and Avg R. Click a
+column to sort it. Each one can also switch from a table to a chart.
+
+Arrange it your way: drag a section's title bar to move it, click its arrow to collapse it, and use
+the Sections menu to hide sections you don't use. Your layout is remembered.
+
+9. Goals
+========
+
+Goals keep you honest about your rules. Set them in Settings → Journal → Goals, or click Set goals
+on the Home page's Goals card. Leave a box empty to skip that goal.
+
+  Goal                        What happens
+  -------------------------   ------------
+  Daily profit target         Days at or above it get a ✓ on the calendar
+  Max loss per day            Days that lose more get flagged
+  Max loss per week           Home counts the weeks that stayed within it
+  Max trades per day          Days with more trades get flagged
+  Max losing trades per day   Days with more losing trades get flagged
+  Monthly profit target       A progress bar on Home
+
+Add a goal lets you make your own from any of these: Net P&L, Win rate, Number of trades, Losing
+trades, Profit factor, Largest loss on one trade, Average winner, Average rating, Mistakes tagged or
+Positive tags. Choose at least or at most, a number, and per day, per week or per month. For
+example: "Mistakes tagged at most 2 per day".
+
+The Goals card on Home shows how this month is going against each one.
+
+10. Settings, themes and colors
+===============================
+
+Click Settings at the top right. It always opens on About. Tabs run across the top, with sections
+down the left.
+
+  Tab           Sections                                What's there
+  -----------   -------------------------------------   ------------
+  About         About                                   Version, User Guide, Check for updates, contact for help
+  Connections   Brokers, Market data                    Connect a broker, optional Schwab, market data provider and key
+  Journal       Goals, Setups, Tags                     Your goals, setups with rules, Did well and Mistakes tags
+  Display       Theme, Numbers and calendar, Charts     Looks and colors
+  Data          Trades by account, Time zone, Backups   Remove trades, time zone of your exports, backups
+
+Themes: Display → Theme has ten looks: Default, Cartoon, Minimalist, Professional, Retro, Neon,
+Gold, Art deco, Pixel and Ink. Each has its own art, fonts and chart colors. Click one and the whole
+app changes right away.
+
+Colors: Numbers and calendar sets the profit, loss and highlight colors. Charts sets up and down
+candles, stop and target lines, and the score and P&L lines. A theme other than Default uses its own
+colors, except for the candles.
+
+Entry and exit markers: under Display → Charts, set each marker's color, arrow size and the line to
+its label.
+
+Option prices: choose Option price ($0.15) or Price paid ($15.00).
+
+Trades by account: see how many fills each account has, and remove one account's trades. If that
+account is still connected, disconnect it at your broker first or its trades come back on the next
+sync. Remove imported CSV trades clears trades that came from files (your setups, tags and goals
+stay).
+
+11. Backups and updates
+=======================
+
+Back up your journal
+--------------------
+
+Your journal lives only on your computer, so back it up. Open Settings → Data → Backups.
+
+  - Back up now… saves one .moonbackup file with your trades, notes, tags, drawings, screenshots and
+    settings.
+  - Turn on daily backup… asks for a folder. Pick one inside OneDrive, Google Drive or Dropbox and a
+    backup is saved there each day you open the app. The last 14 are kept.
+  - Keys and broker sign-ins are not in the backup, because Windows locks them to the computer. On a
+    new computer, enter your market data key and connect your broker again.
+
+Move to a new computer or restore
+---------------------------------
+
+  1. Install Moon Journal on the new computer (section 1).
+  2. Open Settings → Data → Backups and click Restore from a backup….
+  3. Pick your .moonbackup file and click Restore. What was there before is saved first, so nothing
+     is lost.
+  4. Moon Journal restarts with your journal.
+
+Updates
+-------
+
+Each time it opens, Moon Journal checks once for a newer version. When there is one, a window pops
+up with a Download button that opens the download page. Download the new Setup .exe and run it. Your
+journal, notes and settings are kept. Click Later to close the window; it asks again next time you
+open the app.
+
+To check by hand, open Settings → About and click Check for updates.
+
+12. Troubleshooting
+===================
+
+  What you see                                       What to do
+  ------------------------------------------------   ----------
+  Windows says "unknown publisher" when installing   Click More info, then Run anyway. The app isn't code-signed.
+  No charts, only trades                             Add a market data key in Settings → Connections → Market data.
+  A trade you just closed has no candles yet         Free market data is 15 minutes behind. Open it again a bit later.
+  Schwab trades show "time not reported"             Import a thinkorswim CSV for those dates; the app fills in exact times.
+  "Your Schwab sign-in has run out"                  Only if you use the Schwab direct connection. Open Settings and click Sign in again (Schwab makes it last 7 days).
+  /ES or /MES view says No data                      Real futures candles need the Schwab connection. Switch back to the SPY view.
+  Trade times are off by an hour or more             Set Settings → Data → Time zone to the zone your broker exports in, then import again.
+  One real trade shows as two                        Open it and use Combine in its journal.
+  A test trade is messing up totals                  Untick Include on that trade.
+  Ctrl+V doesn't paste TradingView drawings          Hover over the chart first so it's the active one, then paste.
+
+For help or suggestions, use the contact address in Settings → About.
