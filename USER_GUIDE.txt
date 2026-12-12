@@ -91,6 +91,10 @@ Massive or Twelve Data: pick it in Provider, copy the API key from your dashboar
 paste it in API Key and click Connect. To switch providers later, click Remove keys and connect the
 new one.
 
+Note: Massive and Twelve Data support is new and hasn't been tried with real keys yet. If charts
+don't load with one of them, switch to Alpaca and let me know through the contact in Settings →
+About.
+
 Good to know:
 
   - With Alpaca, each fill's marker sits at the underlying's real price at the exact second you
