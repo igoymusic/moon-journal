@@ -1,5 +1,7 @@
 # Moon Journal
 
+[Buy Me a Coffee](https://buymeacoffee.com/yogiigoy)
+
 A personal desktop trading journal for Windows. Your trades stay on your own computer.
 
 ## Download
