@@ -1,6 +1,8 @@
 ﻿MOON JOURNAL SETUP AND USER GUIDE
 =================================
 
+Buy Me a Coffee: https://buymeacoffee.com/yogiigoy
+
 Version 1.0.3. Open this guide any time from Settings → About → User Guide.
 
 Moon Journal is a trading journal for Windows that stores all data locally on your computer. This
